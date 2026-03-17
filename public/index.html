@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sewmaxx — Join the Waitlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --red:#E8192C; --teal:#00B4C8;
+    --dark:#0f0f0f; --dark2:#1a1a1a;
+    --light:#f5f5f0; --muted:#888;
+    --serif:'Playfair Display',Georgia,serif;
+    --sans:'DM Sans',sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--sans);background:var(--light);color:var(--dark);overflow-x:hidden;}
+
+  /* ── NAV ── */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:#fff;border-bottom:3px solid var(--red);
+    padding:0 32px;height:62px;
+    display:flex;align-items:center;justify-content:space-between;
+    box-shadow:0 2px 20px rgba(0,0,0,.09);
+  }
+  .logo{
+    background:var(--red);color:#fff;
+    font-family:Impact,'Arial Black',sans-serif;
+    font-size:20px;font-weight:900;letter-spacing:2px;
+    padding:5px 16px;border-radius:5px;
+  }
+  .nav-right{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+  .a1{animation:fadeUp .55s ease both;}
+  .a2{animation:fadeUp .65s .1s ease both;}
+  .a3{animation:fadeUp .65s .22s ease both;}
+  .a4{animation:fadeUp .7s .34s ease both;}
+
+  /* ── HERO ── */
+  .hero{
+    background:linear-gradient(135deg,#0d0d0d 0%,#2a0a0e 60%,#001a1d 100%);
+    padding:88px 24px 80px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;top:-80px;right:-80px;
+    width:340px;height:340px;border-radius:50%;
+    background:rgba(0,180,200,.12);pointer-events:none;
+  }
+  .hero::after{
+    content:'';position:absolute;bottom:-100px;left:-60px;
+    width:260px;height:260px;border-radius:50%;
+    background:rgba(232,25,44,.1);pointer-events:none;
+  }
+  .badge{
+    display:inline-block;
+    background:rgba(0,180,200,.15);color:var(--teal);
+    border:1px solid rgba(0,180,200,.3);border-radius:20px;
+    padding:6px 18px;font-size:11px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(34px,6vw,62px);font-weight:900;
+    color:#fff;line-height:1.12;margin-bottom:18px;
+  }
+  .hero h1 span{color:var(--red);}
+  .hero>p{
+    color:#aaa;font-size:15px;max-width:480px;
+    margin:0 auto 44px;line-height:1.75;
+  }
+
+  /* ── FORM CARD ── */
+  .form-card{
+    background:#fff;border-radius:18px;
+    padding:40px 36px;max-width:440px;margin:0 auto;
+    box-shadow:0 24px 80px rgba(0,0,0,.45);
+    position:relative;z-index:2;text-align:left;
+  }
+  .form-card h2{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--dark);margin-bottom:5px;}
+  .form-card .sub{color:#999;font-size:13px;margin-bottom:26px;}
+
+  .api-error{
+    background:#fff0f1;border:1px solid #fca5a5;
+    border-radius:8px;padding:12px 16px;
+    color:#dc2626;font-size:13px;margin-bottom:16px;display:none;
+  }
+
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;font-size:11px;font-weight:700;
+    letter-spacing:1px;text-transform:uppercase;
+    color:#666;margin-bottom:7px;
+  }
+  .field input{
+    width:100%;padding:13px 16px;
+    border:2px solid #e0e0e0;border-radius:9px;
+    font-size:14px;font-family:var(--sans);
+    color:var(--dark);outline:none;
+    transition:border-color .2s,box-shadow .2s;
+    background:#fff;
+  }
+  .field input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,180,200,.1);}
+  .field input.has-error{border-color:var(--red);}
+  .err-msg{color:var(--red);font-size:11px;margin-top:4px;min-height:16px;}
+
+  .submit-btn{
+    width:100%;background:var(--red);color:#fff;
+    border:none;border-radius:9px;padding:15px;
+    font-size:14px;font-weight:800;letter-spacing:1px;
+    text-transform:uppercase;cursor:pointer;font-family:var(--sans);
+    transition:background .3s,transform .2s;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    animation:pulse 2.4s infinite;
+  }
+  .submit-btn:hover:not(:disabled){background:#c4111f;transform:translateY(-1px);}
+  .submit-btn:disabled{background:#ccc;cursor:not-allowed;animation:none;}
+  .form-note{text-align:center;color:#bbb;font-size:11px;margin-top:14px;}
+  .spin{display:inline-block;animation:spin 1s linear infinite;}
+
+  /* ── SUCCESS ── */
+  .success-card{
+    background:#fff;border-radius:18px;
+    padding:52px 36px;max-width:440px;margin:0 auto;
+    box-shadow:0 24px 80px rgba(0,0,0,.45);
+    text-align:center;display:none;
+    animation:pop .5s ease;
+  }
+  .success-card .emoji{font-size:56px;margin-bottom:18px;}
+  .success-card h2{font-family:var(--serif);font-size:24px;font-weight:900;margin-bottom:12px;}
+  .success-card p{color:#666;font-size:14px;line-height:1.75;}
+  .success-tag{
+    margin-top:22px;padding:12px 20px;
+    background:#f0fdf4;border-radius:8px;
+    border:1px solid #bbf7d0;color:#16a34a;
+    font-size:13px;font-weight:700;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section{background:var(--teal);padding:60px 24px;text-align:center;}
+  .how-section h2{font-family:var(--serif);font-size:30px;font-weight:900;color:#fff;margin-bottom:8px;}
+  .how-section .sec-sub{color:rgba(255,255,255,.75);font-size:14px;margin-bottom:36px;}
+  .steps{
+    display:flex;gap:16px;justify-content:center;
+    flex-wrap:wrap;max-width:880px;margin:0 auto;
+  }
+  .step{
+    background:#fff;border-radius:14px;padding:28px 20px;
+    width:190px;text-align:left;position:relative;
+    box-shadow:0 6px 28px rgba(0,0,0,.12);transition:transform .2s;
+  }
+  .step:hover{transform:translateY(-4px);}
+  .step-num{
+    position:absolute;top:-13px;left:16px;
+    background:var(--red);color:#fff;border-radius:50%;
+    width:28px;height:28px;display:flex;align-items:center;
+    justify-content:center;font-weight:900;font-size:13px;
+  }
+  .step h3{font-size:14px;font-weight:800;color:var(--dark);margin:10px 0 6px;}
+  .step p{font-size:12px;color:#666;line-height:1.65;}
+
+  /* ── REQUIREMENTS ── */
+  .req-section{background:#fff;padding:68px 24px;text-align:center;}
+  .req-section h2{font-family:var(--serif);font-size:28px;font-weight:900;margin-bottom:8px;}
+  .req-section .sec-sub{color:var(--muted);font-size:14px;margin-bottom:36px;}
+  .req-grid{
+    display:flex;gap:18px;justify-content:center;
+    flex-wrap:wrap;max-width:700px;margin:0 auto;
+  }
+  .req-card{
+    border:2px solid #eee;border-radius:14px;
+    padding:24px 28px;min-width:140px;text-align:center;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .req-card:hover{border-color:var(--teal);box-shadow:0 4px 20px rgba(0,180,200,.12);}
+  .req-card .icon{font-size:28px;margin-bottom:10px;}
+  .req-card p{font-size:13px;font-weight:700;color:var(--dark);}
+
+  /* ── FOOTER ── */
+  footer{
+    background:var(--dark2);border-top:4px solid var(--red);
+    padding:36px 24px;text-align:center;
+  }
+  .f-logo{
+    background:var(--red);color:#fff;
+    font-family:Impact,sans-serif;font-size:18px;
+    letter-spacing:2px;padding:4px 14px;border-radius:4px;
+    display:inline-block;margin-bottom:14px;
+  }
+  footer p{color:#555;font-size:12px;line-height:1.8;}
+  footer .copy{color:#333;margin-top:14px;font-size:11px;}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:500px){
+    .form-card{padding:28px 20px;}
+    nav{padding:0 16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SEWMAXX</div>
+  <div class="nav-right">Tailor Waitlist</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge a1">🚀 Coming Soon — Be First In Line</div>
+
+  <h1 class="a2">
+    Get Discovered as a<br>
+    <span>Tailor</span> on Sewmaxx
+  </h1>
+
+  <p class="a3">
+    Join the waitlist. Be among the first tailors listed when Sewmaxx launches across Africa — Nigeria, Ghana &amp; beyond.
+  </p>
+
+  <!-- FORM CARD -->
+  <div class="form-card a4" id="form-card">
+    <h2>Join the Waitlist</h2>
+    <p class="sub">We'll notify you the moment we launch.</p>
+
+    <div class="api-error" id="api-error"></div>
+
+    <div class="field">
+      <label for="wl-name">Full Name</label>
+      <input type="text" id="wl-name" placeholder="e.g. Amaka Johnson" autocomplete="name"/>
+      <div class="err-msg" id="err-name"></div>
+    </div>
+
+    <div class="field">
+      <label for="wl-email">Email Address</label>
+      <input type="email" id="wl-email" placeholder="you@example.com" autocomplete="email"/>
+      <div class="err-msg" id="err-email"></div>
+    </div>
+
+    <div class="field">
+      <label for="wl-phone">Phone Number</label>
+      <input type="tel" id="wl-phone" placeholder="+234 800 000 0000" autocomplete="tel"/>
+      <div class="err-msg" id="err-phone"></div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">
+      Join Waitlist &nbsp;→
+    </button>
+    <p class="form-note">No spam, ever. We'll only email you about your listing.</p>
+  </div>
+
+  <!-- SUCCESS CARD -->
+  <div class="success-card" id="success-card">
+    <div class="emoji">🎉</div>
+    <h2>You're on the list!</h2>
+    <p id="success-msg">We'll reach out as soon as Sewmaxx goes live!</p>
+    <div class="success-tag">✅ Check your email for a confirmation</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <h2>How It Works</h2>
+  <p class="sec-sub">Find clients and get paid for your craft</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Sign Up on Telegram</h3>
+      <p>Create your Sewmaxx account easily through our Telegram bot and provide your details.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Get Listed</h3>
+      <p>Your profile is published with location, specialty &amp; budget range so clients can find you.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Receive Orders</h3>
+      <p>Clients discover your profile, review your services, and place orders directly via the bot.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Deliver &amp; Grow</h3>
+      <p>Complete orders, get rated by clients, and grow your visibility and earnings on Sewmaxx.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="req-section">
+  <h2>Tailor Onboarding Requirements</h2>
+  <p class="sec-sub">To maintain trust and professionalism on Sewmaxx</p>
+  <div class="req-grid">
+    <div class="req-card"><div class="icon">✅</div><p>18+ &amp; Well Skilled</p></div>
+    <div class="req-card"><div class="icon">🏠</div><p>Verified Workshop</p></div>
+    <div class="req-card"><div class="icon">📸</div><p>Portfolio Samples</p></div>
+    <div class="req-card"><div class="icon">📱</div><p>Digital Access</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">SEWMAXX</div>
+  <p>Connecting independent tailors with real clients across Africa</p>
+  <p>📱 Telegram &amp; WhatsApp &nbsp;·&nbsp; 🌍 Nigeria · Ghana · All of Africa</p>
+  <p class="copy">© 2026 Sewmaxx. All rights reserved.</p>
+</footer>
+
+<script>
+  function showFieldError(field, msg) {
+    document.getElementById('wl-' + field).classList.add('has-error');
+    document.getElementById('err-' + field).textContent = msg;
+  }
+
+  function clearAllErrors() {
+    ['name', 'email', 'phone'].forEach(f => {
+      document.getElementById('wl-' + f).classList.remove('has-error');
+      document.getElementById('err-' + f).textContent = '';
+    });
+    const ae = document.getElementById('api-error');
+    ae.style.display = 'none';
+    ae.textContent = '';
+  }
+
+  async function handleSubmit() {
+    clearAllErrors();
+
+    const name  = document.getElementById('wl-name').value.trim();
+    const email = document.getElementById('wl-email').value.trim();
+    const phone = document.getElementById('wl-phone').value.trim();
+
+    let valid = true;
+    if (!name)                                       { showFieldError('name',  'Name is required');           valid = false; }
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { showFieldError('email', 'Valid email address required'); valid = false; }
+    if (!phone || phone.length < 7)                  { showFieldError('phone', 'Valid phone number required'); valid = false; }
+    if (!valid) return;
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin">⟳</span>&nbsp; Joining…';
+
+    try {
+      const res  = await fetch('/api/subscribe', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ name, email, phone }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        const ae = document.getElementById('api-error');
+        ae.textContent   = data.error || 'Something went wrong. Please try again.';
+        ae.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = 'Join Waitlist &nbsp;→';
+        return;
+      }
+
+      // ── Success ──
+      document.getElementById('form-card').style.display = 'none';
+      const sc = document.getElementById('success-card');
+      sc.style.display = 'block';
+      document.getElementById('success-msg').innerHTML =
+        `Welcome, <strong>${name}</strong>! We'll reach out to <strong>${email}</strong> the moment Sewmaxx goes live. Get ready to grow your tailoring business! 🧵`;
+
+    } catch (err) {
+      const ae = document.getElementById('api-error');
+      ae.textContent   = 'Network error. Please check your connection and try again.';
+      ae.style.display = 'block';
+      btn.disabled  = false;
+      btn.innerHTML = 'Join Waitlist &nbsp;→';
+    }
+  }
+
+  // Enter key on last field
+  document.getElementById('wl-phone').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleSubmit();
+  });
+</script>
+</body>
+</html>
